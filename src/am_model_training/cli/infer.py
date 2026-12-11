@@ -22,7 +22,8 @@ def create_parser() -> argparse.ArgumentParser:
         "-o",
         "--output",
         type=Path,
-        dest="output_directory",
+        dest="output_path",
+        metavar="OUTPUT_DIRECTORY",
         required=True,
         help="Path to directory where models will be saved. Directory will be created if it doesn't already exist.",
     )

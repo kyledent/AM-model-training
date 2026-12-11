@@ -22,7 +22,8 @@ def create_parser() -> argparse.ArgumentParser:
         "-o",
         "--output",
         type=Path,
-        dest="output_directory",
+        dest="output_path",
+        metavar="OUTPUT_DIRECTORY",
         required=True,
         help="Path to directory where models will be saved. Directory will be created if it doesn't already exist.",
     )
@@ -39,7 +40,8 @@ def create_parser() -> argparse.ArgumentParser:
         "--validation-csv",
         type=Path,
         action="append",
-        dest="validation_path",
+        dest="validation_paths",
+        metavar="VALIDATION_PATH",
         required=False,
         help="Path to a csv file listing paths to image-segmentation pairs to be used for validation. This will override the --validation-split argument if specified. If this argument is given multiple times the files will be combined.",
     )
@@ -97,7 +99,7 @@ def create_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--save-all",
         action="store_true",
-        dest="save_all",
+        dest="save_all_models",
         required=False,
         help="Save model weights from all epochs. Otherwise, just the models that improve on previous epochs.",
     )
@@ -118,7 +120,7 @@ def parse_arguments(parser: argparse.ArgumentParser) -> None:
     )
     if namespace.validation_paths:
         val_csv = combine_csvs(
-            *namespace.validation_path,
+            *namespace.validation_paths,
             output_path=namespace.output_path / "combined_val.csv",
         )
         csv = (csv, val_csv)
