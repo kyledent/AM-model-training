@@ -33,9 +33,7 @@ def _csv(path: Path) -> Path:
     return path
 
 
-def _run(
-    monkeypatch: pytest.MonkeyPatch, module: typing.Any, argv: list[str]
-) -> None:
+def _run(monkeypatch: pytest.MonkeyPatch, module: typing.Any, argv: list[str]) -> None:
     monkeypatch.setattr(sys, "argv", [module.__name__, *argv])
     module.parse_arguments(module.create_parser())
 
@@ -51,8 +49,20 @@ def test_refine_cli(
     _run(
         monkeypatch,
         refine,
-        ["-p", str(csv), "-v", str(val), "-w", "model.pth", "-o", str(out),
-         "-e", "3", "--save-all", "--cpu"],
+        [
+            "-p",
+            str(csv),
+            "-v",
+            str(val),
+            "-w",
+            "model.pth",
+            "-o",
+            str(out),
+            "-e",
+            "3",
+            "--save-all",
+            "--cpu",
+        ],
     )
     kwargs = calls["train"]
     assert out.is_dir()
